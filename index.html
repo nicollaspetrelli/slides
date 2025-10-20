@@ -1,0 +1,2042 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+	<title>Go Lang - Uma Jornada para Developers Java</title>
+
+	<link rel="stylesheet" href="dist/reset.css">
+	<link rel="stylesheet" href="dist/reveal.css">
+	<link rel="stylesheet" href="dist/theme/black.css">
+
+	<!-- Theme used for syntax highlighted code -->
+	<link rel="stylesheet" href="plugin/highlight/monokai.css">
+
+	<style>
+		.reveal h1,
+		.reveal h2,
+		.reveal h3,
+		.reveal h4 {
+			text-transform: none;
+		}
+
+		.reveal pre {
+			width: 100%;
+		}
+
+		.reveal code {
+			padding: 2px 6px;
+			background: rgba(255, 255, 255, 0.1);
+			border-radius: 3px;
+		}
+
+		.comparison-table {
+			font-size: 0.7em;
+			margin: 20px auto;
+			border-collapse: collapse;
+		}
+
+		.comparison-table td,
+		.comparison-table th {
+			padding: 10px;
+			border: 1px solid #555;
+		}
+
+		.comparison-table th {
+			background-color: #555;
+		}
+
+		.go-highlight {
+			color: #00bcd4;
+			font-weight: bold;
+		}
+
+		.java-highlight {
+			color: #ff6b6b;
+			font-weight: bold;
+		}
+
+		.step-numbers {
+			font-size: 0.6em;
+			color: #888;
+			position: absolute;
+			right: 10px;
+			top: 10px;
+		}
+
+		.slide-content {
+			text-align: left;
+		}
+
+		.bullet-list {
+			text-align: left;
+			font-size: 0.85em;
+			line-height: 1.8;
+		}
+
+		.bullet-list li {
+			margin-bottom: 10px;
+		}
+
+		.comparison-section {
+			display: flex;
+			gap: 30px;
+			margin: 20px 0;
+		}
+
+		.comparison-item {
+			flex: 1;
+			text-align: left;
+			font-size: 0.8em;
+		}
+
+		.comparison-item h4 {
+			color: #00bcd4;
+			margin-bottom: 10px;
+		}
+	</style>
+</head>
+
+<body>
+	<div class="reveal">
+		<div class="slides">
+
+			<!-- Slide de Título -->
+			<section>
+				<h1>GoLang</h1>
+				<h3>Uma Introdução Completa</h3>
+				<p>
+					<small>Da Instalação aos Conceitos Avançados</small>
+				</p>
+			</section>
+
+			<!-- O que é Go? -->
+			<section>
+				<section>
+					<h2>O que é Go (Golang)?</h2>
+					<div class="highlight-box">
+						<p><strong>Go</strong> é uma linguagem compilada, estaticamente tipada, criada pelo Google em
+							2009.</p>
+					</div>
+					<div class="comparison-section">
+						<div class="comparison-item">
+							<h4>✅ Características Go</h4>
+							<ul class="bullet-list">
+								<li>Simples e minimalista</li>
+								<li>Foco em velocidade</li>
+								<li>Concorrência nativa</li>
+								<li>Sem dependências externas</li>
+								<li>Tempo de compilação rápido</li>
+							</ul>
+						</div>
+						<div class="comparison-item">
+							<h4>🔗 vs Java</h4>
+							<ul class="bullet-list">
+								<li>Binário único (sem JVM)</li>
+								<li>Sintaxe mais limpa</li>
+								<li>Menos boilerplate</li>
+								<li>Implantação simplificada</li>
+								<li>Menor footprint</li>
+							</ul>
+						</div>
+					</div>
+				</section>
+			</section>
+
+			<!-- Orientação a Objetos? -->
+			<section>
+				<section>
+					<h2>🤔 Go é Orientado a Objetos?</h2>
+					<div class="highlight-box">
+						<p><strong>Resposta curta:</strong> Não no sentido tradicional, mas sim!</p>
+					</div>
+				</section>
+
+				<section>
+					<h3>O que Go NÃO tem</h3>
+					<div class="bullet-list">
+						<p>❌ <strong>Classes tradicionais</strong></p>
+						<p>❌ <strong>Herança de classes</strong></p>
+						<p>❌ <strong>Construtores explícitos</strong></p>
+						<p>❌ <strong>Keywords: extends, implements, abstract</strong></p>
+					</div>
+				</section>
+
+				<section>
+					<h3>O que Go TEM</h3>
+					<div class="bullet-list">
+						<p>✅ <strong>Structs</strong> (substitui classes)</p>
+						<p>✅ <strong>Métodos</strong> em structs</p>
+						<p>✅ <strong>Interfaces</strong> (duck typing)</p>
+						<p>✅ <strong>Composição</strong> (substitui herança)</p>
+						<p>✅ <strong>Encapsulamento</strong> (via capitalização)</p>
+					</div>
+					<div class="highlight-box" style="margin-top: 30px;">
+						<p><strong>Filosofia Go:</strong> "Composição sobre herança" + "Simplicidade sobre complexidade"
+						</p>
+					</div>
+				</section>
+			</section>
+
+			<!-- Como a comunidade usa Go -->
+			<section>
+				<section>
+					<h2>🌍 Como a Comunidade Usa Go</h2>
+				</section>
+
+				<section>
+					<h3>🚀 DevOps & Infraestrutura (Dominante)</h3>
+					<div class="bullet-list" style="font-size: 0.85em;">
+						<p><strong>Ferramentas famosas escritas em Go:</strong></p>
+						<ul class="bullet-list">
+							<li><strong>Docker</strong> - Containerização</li>
+							<li><strong>Kubernetes</strong> - Orquestração de containers</li>
+							<li><strong>Terraform</strong> - Infrastructure as Code</li>
+							<li><strong>Prometheus</strong> - Monitoramento</li>
+							<li><strong>Grafana</strong> - Visualização de métricas</li>
+							<li><strong>Consul</strong> - Service discovery</li>
+							<li><strong>Vault</strong> - Gerenciamento de secrets</li>
+						</ul>
+					</div>
+				</section>
+
+				<section>
+					<h3>📈 Crescimento em Outras Áreas</h3>
+					<div class="comparison-section">
+						<div class="comparison-item">
+							<h4 style="color: #00bcd4;">🌐 Web & APIs</h4>
+							<ul class="bullet-list" style="font-size: 0.85em;">
+								<li>Microserviços REST</li>
+								<li>GraphQL servers</li>
+								<li>WebSockets</li>
+								<li>gRPC services</li>
+							</ul>
+						</div>
+						<div class="comparison-item">
+							<h4 style="color: #00bcd4;">💾 Big Data</h4>
+							<ul class="bullet-list" style="font-size: 0.85em;">
+								<li>Processamento de streams</li>
+								<li>ETL pipelines</li>
+								<li>Data aggregation</li>
+								<li>Real-time analytics</li>
+							</ul>
+						</div>
+					</div>
+					<div class="highlight-box" style="margin-top: 20px;">
+						<small><strong>Por quê?</strong> Performance próxima de C/C++, mas muito mais produtivo.
+							Concorrência nativa perfeita para processar grandes volumes.</small>
+					</div>
+				</section>
+
+				<section>
+					<h3>📊 Casos de Uso Reais</h3>
+					<table class="comparison-table" style="font-size: 0.75em;">
+						<tr>
+							<th>Empresa</th>
+							<th>Uso</th>
+							<th>Por quê?</th>
+						</tr>
+						<tr>
+							<td><strong>Uber</strong></td>
+							<td>Microserviços geospatial</td>
+							<td>Performance + Concorrência</td>
+						</tr>
+						<tr>
+							<td><strong>Netflix</strong></td>
+							<td>Chaos Monkey (testing)</td>
+							<td>Confiabilidade + Velocidade</td>
+						</tr>
+						<tr>
+							<td><strong>Dropbox</strong></td>
+							<td>Migração do Python</td>
+							<td>Eficiência + Escalabilidade</td>
+						</tr>
+						<tr>
+							<td><strong>Twitch</strong></td>
+							<td>Chat backend</td>
+							<td>Alta concorrência</td>
+						</tr>
+					</table>
+				</section>
+			</section>
+
+			<!-- Frameworks e Ecossistema -->
+			<section>
+				<section>
+					<h2>🛠️ Frameworks, Recursos & Ecossistema</h2>
+				</section>
+
+				<section>
+					<h3>Web Frameworks Populares</h3>
+					<table class="comparison-table" style="font-size: 0.75em;">
+						<tr>
+							<th>Framework</th>
+							<th>Uso</th>
+							<th>Analogia</th>
+						</tr>
+						<tr>
+							<td><strong>Gin</strong></td>
+							<td>Web API rápida</td>
+							<td>Express (Node.js)</td>
+						</tr>
+						<tr>
+							<td><strong>Echo</strong></td>
+							<td>Web framework minimalista</td>
+							<td>Flask (Python)</td>
+						</tr>
+						<tr>
+							<td><strong>Fiber</strong></td>
+							<td>Inspirado em Express</td>
+							<td>Spring Boot (Java)</td>
+						</tr>
+						<tr>
+							<td><strong>Chi</strong></td>
+							<td>Router leve</td>
+							<td>Gorilla Mux</td>
+						</tr>
+					</table>
+				</section>
+
+				<section>
+					<h3>Banco de Dados & ORMs</h3>
+					<div class="bullet-list" style="font-size: 0.85em;">
+						<p><strong>🗄️ ORMs:</strong></p>
+						<ul class="bullet-list">
+							<li><strong>GORM</strong> - ORM completo (como Hibernate)</li>
+							<li><strong>sqlx</strong> - Extensions para database/sql</li>
+							<li><strong>ent</strong> - Entity framework (Facebook)</li>
+						</ul>
+						<p style="margin-top: 20px;"><strong>🔌 Drivers:</strong></p>
+						<ul class="bullet-list">
+							<li>PostgreSQL: <code>lib/pq</code></li>
+							<li>MySQL: <code>go-sql-driver/mysql</code></li>
+							<li>MongoDB: <code>mongo-driver</code></li>
+							<li>Redis: <code>go-redis</code></li>
+						</ul>
+					</div>
+				</section>
+
+				<section>
+					<h3>Testing & Mocking</h3>
+					<div class="bullet-list" style="font-size: 0.85em;">
+						<p><strong>🧪 Testing:</strong></p>
+						<ul class="bullet-list">
+							<li><strong>testing</strong> - Built-in (stdlib)</li>
+							<li><strong>testify</strong> - Assertions e mocking</li>
+							<li><strong>ginkgo</strong> - BDD testing framework</li>
+						</ul>
+						<p style="margin-top: 20px;"><strong>🎭 Mocking:</strong></p>
+						<ul class="bullet-list">
+							<li><strong>gomock</strong> - Geração de mocks</li>
+							<li><strong>mockery</strong> - Auto-geração</li>
+						</ul>
+					</div>
+				</section>
+
+				<section>
+					<h3>Ferramentas Essenciais</h3>
+					<div class="bullet-list" style="font-size: 0.8em;">
+						<p><strong>🔍 Qualidade de Código:</strong></p>
+						<ul class="bullet-list">
+							<li><strong>golangci-lint</strong> - Linter agregador (essencial!)</li>
+							<li><strong>go vet</strong> - Análise estática (built-in)</li>
+							<li><strong>staticcheck</strong> - Análise avançada</li>
+						</ul>
+						<p style="margin-top: 15px;"><strong>🐛 Debugging:</strong></p>
+						<ul class="bullet-list">
+							<li><strong>Delve</strong> - Debugger para Go</li>
+							<li><strong>pprof</strong> - Profiling (built-in)</li>
+						</ul>
+						<p style="margin-top: 15px;"><strong>📦 Dependency Management:</strong></p>
+						<ul class="bullet-list">
+							<li><strong>go modules</strong> - Gerenciador oficial (built-in)</li>
+						</ul>
+					</div>
+				</section>
+			</section>
+
+
+
+			<!-- Ambiente de Desenvolvimento Windows -->
+			<section>
+				<section>
+					<h2>🛠️ Ambiente de Desenvolvimento (Windows)</h2>
+				</section>
+
+				<section>
+					<h3>Como Instalar Go no Windows</h3>
+					<div class="bullet-list">
+						<p><strong>Opção 1: Instalador Oficial (Recomendado)</strong></p>
+						<ol class="bullet-list" style="font-size: 0.85em;">
+							<li>Acesse: <a href="https://go.dev/dl/" target="_blank">https://go.dev/dl/</a></li>
+							<li>Baixe o instalador <code>.msi</code> para Windows</li>
+							<li>Execute o instalador (next, next, finish)</li>
+							<li>Go será instalado em <code>C:\Program Files\Go</code></li>
+						</ol>
+						<p style="margin-top: 30px;"><strong>Opção 2: Chocolatey</strong></p>
+						<pre style="font-size: 0.65em;"><code data-trim class="language-bash">
+choco install golang
+							</code></pre>
+					</div>
+				</section>
+
+				<section>
+					<h3>Verificar Instalação</h3>
+					<div class="bullet-list">
+						<p><strong>Abra PowerShell ou CMD e execute:</strong></p>
+						<pre style="font-size: 0.7em; margin: 20px 0;"><code data-trim class="language-bash">
+go version
+							</code></pre>
+						<p><strong>Saída esperada:</strong></p>
+						<pre style="font-size: 0.65em;"><code data-trim class="language-bash">
+go version go1.21.5 windows/amd64
+							</code></pre>
+						<p style="margin-top: 30px;"><strong>Configurar variáveis de ambiente (geralmente
+								automático):</strong></p>
+						<pre style="font-size: 0.65em;"><code data-trim class="language-bash">
+echo %GOPATH%    # Deve mostrar C:\Users\SeuUsuario\go
+echo %GOROOT%    # Deve mostrar C:\Program Files\Go
+							</code></pre>
+					</div>
+				</section>
+
+				<section>
+					<h3>IDEs e Extensões</h3>
+					<div class="comparison-section">
+						<div class="comparison-item">
+							<h4 style="color: #00bcd4;">🆚 VS Code (Recomendado)</h4>
+							<ul class="bullet-list" style="font-size: 0.85em;">
+								<li><strong>Extensão:</strong> Go (Google oficial)</li>
+								<li><strong>Features:</strong></li>
+								<li>✓ IntelliSense & autocomplete</li>
+								<li>✓ Debugging integrado</li>
+								<li>✓ Go to definition</li>
+								<li>✓ Refactoring</li>
+								<li>✓ Test runner</li>
+							</ul>
+						</div>
+						<div class="comparison-item">
+							<h4 style="color: #00bcd4;">💡 GoLand (JetBrains)</h4>
+							<ul class="bullet-list" style="font-size: 0.85em;">
+								<li><strong>IDE dedicada</strong> (paga)</li>
+								<li><strong>Features:</strong></li>
+								<li>✓ Refatoração avançada</li>
+								<li>✓ Análise de código</li>
+								<li>✓ Familiar para devs Java</li>
+								<li>✓ Database tools</li>
+								<li>✓ HTTP client</li>
+							</ul>
+						</div>
+					</div>
+				</section>
+
+				<section>
+					<h3>Configurar VS Code para Go</h3>
+					<div class="bullet-list" style="font-size: 0.85em;">
+						<p><strong>1️⃣ Instalar extensão Go:</strong></p>
+						<pre style="font-size: 0.7em;"><code>Ext+X → pesquisar "Go" → Install</code></pre>
+						<p><strong>2️⃣ Instalar ferramentas Go:</strong></p>
+						<pre style="font-size: 0.65em;"><code data-trim class="language-bash">
+# Ctrl+Shift+P → "Go: Install/Update Tools"
+# Selecionar todas e clicar OK
+							</code></pre>
+						<p><strong>Ferramentas instaladas:</strong></p>
+						<ul class="bullet-list" style="font-size: 0.8em;">
+							<li><code>gopls</code> - Language server (IntelliSense)</li>
+							<li><code>dlv</code> - Delve debugger</li>
+							<li><code>staticcheck</code> - Linter</li>
+							<li><code>goplay</code> - Execute código no playground</li>
+						</ul>
+					</div>
+				</section>
+
+				<section>
+					<h3>Debugger no VS Code</h3>
+					<div class="bullet-list" style="font-size: 0.85em;">
+						<p><strong>Configuração automática:</strong></p>
+						<ol class="bullet-list">
+							<li>Abrir arquivo <code>.go</code></li>
+							<li>Clicar em "Run and Debug" (sidebar esquerda)</li>
+							<li>Clicar "create a launch.json file"</li>
+							<li>Selecionar "Go"</li>
+						</ol>
+						<p style="margin-top: 20px;"><strong>Uso do debugger:</strong></p>
+						<ul class="bullet-list">
+							<li>Clique na margem esquerda para adicionar <strong>breakpoints</strong></li>
+							<li>Pressione <code>F5</code> para iniciar debug</li>
+							<li><code>F10</code> - Step over | <code>F11</code> - Step into</li>
+						</ul>
+					</div>
+				</section>
+
+				<section>
+					<h3>Linters e Formatadores</h3>
+					<div class="bullet-list" style="font-size: 0.85em;">
+						<p><strong>🔍 Linters (detectam problemas):</strong></p>
+						<ul class="bullet-list">
+							<li><strong>go vet</strong> - Built-in, análise estática básica</li>
+							<li><strong>staticcheck</strong> - Análise avançada</li>
+							<li><strong>golangci-lint</strong> - Agregador de múltiplos linters (RECOMENDADO)</li>
+						</ul>
+						<pre style="font-size: 0.65em; margin-top: 15px;"><code data-trim class="language-bash">
+# Instalar golangci-lint (PowerShell)
+go install github.com/golangci/golangci-lint/cmd/golangci-lint@latest
+
+# Executar
+golangci-lint run
+							</code></pre>
+						<p style="margin-top: 20px;"><strong>✨ Formatador automático:</strong></p>
+						<ul class="bullet-list">
+							<li><strong>gofmt</strong> - Formatador oficial (padrão da comunidade)</li>
+						</ul>
+						<pre style="font-size: 0.65em;"><code data-trim class="language-bash">
+go fmt ./...    # Formata todos os arquivos
+							</code></pre>
+					</div>
+				</section>
+			</section>
+
+			<!-- Comandos e Ferramentas Essenciais -->
+			<section>
+				<section>
+					<h2>⚙️ Comandos e Ferramentas Essenciais</h2>
+				</section>
+
+				<section>
+					<h3>Comandos Go Fundamentais</h3>
+					<table class="comparison-table" style="font-size: 0.75em;">
+						<tr>
+							<th>Comando</th>
+							<th>Uso</th>
+							<th>Exemplo</th>
+						</tr>
+						<tr>
+							<td><code>go run</code></td>
+							<td>Compilar e executar</td>
+							<td><code>go run main.go</code></td>
+						</tr>
+						<tr>
+							<td><code>go build</code></td>
+							<td>Compilar binário</td>
+							<td><code>go build -o app.exe</code></td>
+						</tr>
+						<tr>
+							<td><code>go test</code></td>
+							<td>Executar testes</td>
+							<td><code>go test ./...</code></td>
+						</tr>
+						<tr>
+							<td><code>go fmt</code></td>
+							<td>Formatar código</td>
+							<td><code>go fmt ./...</code></td>
+						</tr>
+						<tr>
+							<td><code>go vet</code></td>
+							<td>Análise estática</td>
+							<td><code>go vet ./...</code></td>
+						</tr>
+						<tr>
+							<td><code>go mod</code></td>
+							<td>Gerenciar dependências</td>
+							<td><code>go mod tidy</code></td>
+						</tr>
+					</table>
+				</section>
+
+				<section>
+					<h3>Go Modules (Dependency Management)</h3>
+					<div class="bullet-list" style="font-size: 0.85em;">
+						<pre style="font-size: 0.75em;"><code data-trim class="language-bash" data-line-numbers="1|2|3|4|5|6">
+go mod init github.com/usuario/projeto   # Inicializar módulo
+go get github.com/gin-gonic/gin          # Adicionar dependência
+go get github.com/gin-gonic/gin@v1.9.0   # Versão específica
+go mod tidy                              # Limpar deps não usadas
+go mod download                          # Baixar dependências
+go mod vendor                            # Criar pasta vendor/
+							</code></pre>
+					</div>
+				</section>
+
+				<section>
+					<h3>Testing Commands</h3>
+					<div class="bullet-list" style="font-size: 0.85em;">
+						<pre style="font-size: 0.7em;"><code data-trim class="language-bash" data-line-numbers="1|2|3|4|5|6">
+go test ./...                           # Executar todos os testes
+go test -v ./...                        # Verbose (mostra cada teste)
+go test -cover ./...                    # Com cobertura
+go test -coverprofile=coverage.out      # Gerar relatório
+go tool cover -html=coverage.out        # Ver cobertura no browser
+go test -race ./...                     # Detectar race conditions
+							</code></pre>
+					</div>
+				</section>
+
+				<section>
+					<h3>Build Options</h3>
+					<div class="bullet-list" style="font-size: 0.85em;">
+						<pre style="font-size: 0.7em;"><code data-trim class="language-bash" data-line-numbers="1|2|3|4">
+go build -o myapp.exe                           # Nome customizado
+go build -ldflags="-s -w"                       # Reduzir tamanho
+GOOS=linux GOARCH=amd64 go build                # Cross-compile Linux
+GOOS=darwin GOARCH=arm64 go build               # Cross-compile macOS M1
+							</code></pre>
+						<div class="highlight-box" style="margin-top: 20px;">
+							<small><strong>💡 Dica:</strong> Go permite compilar para qualquer OS sem precisar estar
+								nele!</small>
+						</div>
+					</div>
+				</section>
+			</section>
+
+			<!-- Criar Projeto do Zero -->
+			<section>
+				<section>
+					<h2>🛸 Criando um Projeto do Zero</h2>
+				</section>
+
+				<section>
+					<h3>Step 1: Inicializar Projeto</h3>
+					<div class="bullet-list">
+						<pre style="font-size: 0.75em;"><code data-trim class="language-bash" data-line-numbers="1|2|3">
+mkdir meu-projeto
+cd meu-projeto
+go mod init github.com/usuario/meu-projeto
+							</code></pre>
+						<p style="margin-top: 30px;"><strong>O que acontece?</strong></p>
+						<ul class="bullet-list" style="font-size: 0.85em;">
+							<li>✅ Cria arquivo <code>go.mod</code> (como package.json ou pom.xml)</li>
+							<li>✅ Define o <strong>module path</strong> (nome do projeto)</li>
+							<li>✅ Projeto pronto para adicionar código!</li>
+						</ul>
+					</div>
+				</section>
+
+				<section>
+					<h3>Step 2: Entendendo go.mod</h3>
+					<div style="display: flex; gap: 30px; margin-top: 30px;">
+						<div style="flex: 1; text-align: left; font-size: 0.75em;">
+							<h4 style="color: #00bcd4;">go.mod</h4>
+							<pre><code data-trim class="language-go">
+module github.com/usuario/meu-projeto
+
+go 1.21
+
+require (
+	github.com/gin-gonic/gin v1.9.0
+)
+								</code></pre>
+						</div>
+						<div style="flex: 1; text-align: left; font-size: 0.85em;">
+							<h4>Explicação:</h4>
+							<ul class="bullet-list">
+								<li><code>module</code> - Nome do projeto</li>
+								<li><code>go 1.21</code> - Versão Go</li>
+								<li><code>require</code> - Dependências</li>
+							</ul>
+						</div>
+					</div>
+				</section>
+
+				<section>
+					<h3>Step 3: Entry Point (main.go)</h3>
+					<div class="bullet-list">
+						<p><strong>Todo programa Go começa em <code>package main</code> +
+								<code>func main()</code></strong></p>
+						<pre style="font-size: 0.75em;"><code data-trim class="language-go">
+package main
+import (
+	"fmt"
+)
+func main() {
+	fmt.Println("Olá, Go!")
+}
+							</code></pre>
+						<div class="highlight-box" style="margin-top: 20px;">
+							<p><strong>Regras:</strong></p>
+							<ul class="bullet-list" style="font-size: 0.85em;">
+								<li>✅ <code>package main</code> indica que é executável</li>
+								<li>✅ <code>func main()</code> é o ponto de entrada (como Java)</li>
+								<li>✅ Arquivo pode ter qualquer nome (convenção: main.go)</li>
+							</ul>
+						</div>
+					</div>
+				</section>
+
+				<section>
+					<h3>Step 4: Executar o Projeto</h3>
+					<div class="bullet-list">
+						<pre style="font-size: 0.75em;"><code data-trim class="language-bash" data-line-numbers="1|2-3|4-5">
+go run main.go
+# Saída:
+# Olá, Go!
+go build -o app.exe
+./app.exe
+							</code></pre>
+						<div class="highlight-box" style="margin-top: 30px;">
+							<p><strong>Diferenças:</strong></p>
+							<ul class="bullet-list" style="font-size: 0.85em;">
+								<li><code>go run</code> - Compila e executa na memória (desenvolvimento)</li>
+								<li><code>go build</code> - Gera binário executável (produção)</li>
+							</ul>
+						</div>
+					</div>
+				</section>
+			</section>
+
+			<!-- Exemplo Hello World -->
+			<section>
+				<section>
+					<h2>👋 Exemplo: Hello World Completo</h2>
+				</section>
+
+				<section>
+					<h3>Hello World Básico</h3>
+					<pre><code data-trim class="language-go" data-line-numbers="1|2|3|4-6">
+package main
+import "fmt"
+func main() {
+	nome := "Mundo"
+	fmt.Printf("Olá, %s!\n", nome)
+}
+						</code></pre>
+					<div class="highlight-box" style="margin-top: 30px;">
+						<p><strong>💡 Nota:</strong></p>
+						<ul class="bullet-list" style="font-size: 0.85em;">
+							<li><code>:=</code> - Declaração curta (tipo inferido)</li>
+							<li><code>fmt.Printf</code> - Formatação de string</li>
+							<li>Go não precisa de ponto-e-vírgula!</li>
+						</ul>
+					</div>
+				</section>
+
+				<section>
+					<h3>Hello World com Input</h3>
+					<pre><code data-trim class="language-go" data-line-numbers="1-3|4-6|7-11|12-13">
+package main
+import (
+	"bufio"
+	"fmt"
+	"os"
+)
+func main() {
+	reader := bufio.NewReader(os.Stdin)
+	fmt.Print("Digite seu nome: ")
+	nome, _ := reader.ReadString('\n')
+	nome = strings.TrimSpace(nome)
+	fmt.Printf("Olá, %s!\n", nome)
+}
+						</code></pre>
+				</section>
+			</section>
+
+			<!-- Tipos Básicos -->
+			<section>
+				<section>
+					<h2>📊 Tipos Básicos em Go</h2>
+				</section>
+
+				<section>
+					<h3>Tipos Primitivos</h3>
+					<table class="comparison-table" style="font-size: 0.75em;">
+						<tr>
+							<th>Tipo Go</th>
+							<th>Equivalente Java</th>
+							<th>Exemplo</th>
+						</tr>
+						<tr>
+							<td><code>bool</code></td>
+							<td><code>boolean</code></td>
+							<td><code>var ativo bool = true</code></td>
+						</tr>
+						<tr>
+							<td><code>string</code></td>
+							<td><code>String</code></td>
+							<td><code>nome := "João"</code></td>
+						</tr>
+						<tr>
+							<td><code>int</code></td>
+							<td><code>int</code></td>
+							<td><code>idade := 25</code></td>
+						</tr>
+						<tr>
+							<td><code>int8/16/32/64</code></td>
+							<td><code>byte/short/int/long</code></td>
+							<td><code>var x int64 = 100</code></td>
+						</tr>
+						<tr>
+							<td><code>float32/64</code></td>
+							<td><code>float/double</code></td>
+							<td><code>preco := 19.99</code></td>
+						</tr>
+						<tr>
+							<td><code>byte</code></td>
+							<td><code>byte</code></td>
+							<td><code>var b byte = 'A'</code></td>
+						</tr>
+					</table>
+				</section>
+
+				<section>
+					<h3>Declaração de Variáveis</h3>
+					<pre><code data-trim class="language-go" data-line-numbers="1-2|3-4|5-6|7-8">
+// Forma explícita (com tipo)
+var nome string = "Go"
+// Forma curta (tipo inferido) - MAIS COMUM
+idade := 15
+// Múltiplas variáveis
+x, y := 10, 20
+// Valor zero (default)
+var contador int  // = 0
+						</code></pre>
+				</section>
+
+				<section>
+					<h3>Arrays e Slices</h3>
+					<pre><code data-trim class="language-go" data-line-numbers="1-2|3-4|5-6|7-8">
+// Array (tamanho fixo)
+var numeros [5]int = [5]int{1, 2, 3, 4, 5}
+// Slice (tamanho dinâmico) - MAIS USADO
+frutas := []string{"Maçã", "Banana", "Laranja"}
+// Adicionar elemento
+frutas = append(frutas, "Uva")
+// Slice de slice
+primeiras := frutas[0:2]  // ["Maçã", "Banana"]
+						</code></pre>
+					<div class="highlight-box" style="margin-top: 20px;">
+						<small><strong>Analogia Java:</strong> Slice é como <code>ArrayList&lt;T&gt;</code>, Array é
+							como <code>T[]</code></small>
+					</div>
+				</section>
+
+				<section>
+					<h3>Maps (Dicionários)</h3>
+					<pre><code data-trim class="language-go" data-line-numbers="1-2|3-4|5-6|7-8">
+// Criar map
+idades := make(map[string]int)
+// Adicionar valores
+idades["João"] = 25
+idades["Maria"] = 30
+// Buscar valor
+idade, existe := idades["João"]
+if existe {
+	fmt.Println(idade)
+}
+						</code></pre>
+					<div class="highlight-box" style="margin-top: 20px;">
+						<small><strong>Analogia Java:</strong> Como <code>HashMap&lt;String, Integer&gt;</code></small>
+					</div>
+				</section>
+			</section>
+
+			<!-- Como é uma Classe em Go (Structs) -->
+			<section>
+				<section>
+					<h2>🏗️ Como é uma "Classe" em Go?</h2>
+					<div class="highlight-box">
+						<p>Go não tem classes, mas tem <strong>structs</strong> que funcionam de forma similar</p>
+					</div>
+				</section>
+
+				<section>
+					<h3>Struct = Classe do Go</h3>
+					<div style="display: flex; gap: 20px; margin-top: 30px;">
+						<div style="flex: 1; text-align: left; font-size: 0.7em;">
+							<h4 style="color: #00bcd4;">Go (Struct)</h4>
+							<pre><code data-trim class="language-go">
+type User struct {
+	ID    int
+	Name  string
+	Email string
+}
+								</code></pre>
+						</div>
+						<div style="flex: 1; text-align: left; font-size: 0.7em;">
+							<h4 style="color: #ff6b6b;">Java (Class)</h4>
+							<pre><code data-trim class="language-java">
+public class User {
+	private int id;
+	private String name;
+	private String email;
+}
+								</code></pre>
+						</div>
+					</div>
+				</section>
+
+				<section>
+					<h3>Atributos: Público vs Privado</h3>
+					<pre><code data-trim class="language-go" data-line-numbers="1-6|7-12">
+// Struct com campos públicos e privados
+type User struct {
+	ID       int     // Público (maiúscula)
+	Name     string  // Público
+	password string  // Privado (minúscula)
+}
+func main() {
+	user := User{
+		ID:       1,
+		Name:     "João",
+		password: "secret",  // OK: mesmo package
+	}
+}
+						</code></pre>
+					<div class="highlight-box" style="margin-top: 20px;">
+						<small><strong>Regra de Ouro:</strong> Primeira letra MAIÚSCULA = público (exportado). minúscula
+							= privado</small>
+					</div>
+				</section>
+
+				<section>
+					<h3>"Construtor" em Go</h3>
+					<pre><code data-trim class="language-go">
+type User struct {
+	ID    int
+	Name  string
+	Email string
+}
+// Função construtora (convenção: New<Tipo>)
+func NewUser(name, email string) *User {
+	return &User{
+		ID:    generateID(),
+		Name:  name,
+		Email: email,
+	}
+}
+// Uso
+user := NewUser("João", "joao@email.com")
+						</code></pre>
+				</section>
+
+				<section>
+					<h3>Métodos em Structs</h3>
+					<pre><code data-trim class="language-go">
+type User struct {
+	ID    int
+	Name  string
+	Email string
+}
+// Método com receiver (ponteiro)
+func (u *User) UpdateEmail(newEmail string) {
+	u.Email = newEmail
+}
+// Método sem ponteiro (read-only)
+func (u User) GetFullInfo() string {
+	return fmt.Sprintf("%s (%s)", u.Name, u.Email)
+}
+// Uso
+user.UpdateEmail("novo@email.com")
+info := user.GetFullInfo()
+						</code></pre>
+				</section>
+
+				<section>
+					<h3>Annotations (Tags) para JSON/DB</h3>
+					<pre><code data-trim class="language-go" data-line-numbers="1-6|7-14">
+type User struct {
+	ID        int    `json:"id" db:"user_id"`
+	Name      string `json:"name" db:"user_name"`
+	Email     string `json:"email" db:"email"`
+	Password  string `json:"-" db:"password"`  // Ignorar no JSON
+}
+// Serialização JSON
+func main() {
+	user := User{ID: 1, Name: "João", Email: "j@mail.com"}
+	jsonData, _ := json.Marshal(user)
+	fmt.Println(string(jsonData))
+	// Saída: {"id":1,"name":"João","email":"j@mail.com"}
+}
+						</code></pre>
+					<div class="highlight-box" style="margin-top: 20px;">
+						<small><strong>Tags comuns:</strong> <code>json</code>, <code>db</code>, <code>xml</code>,
+							<code>yaml</code>, <code>validate</code></small>
+					</div>
+				</section>
+
+				<section>
+					<h3>Tem Herança em Go? NÃO!</h3>
+					<div class="highlight-box">
+						<p><strong>Go não tem herança de classes</strong></p>
+						<p style="margin-top: 20px;">✅ Use <strong>Composição</strong> ao invés de herança</p>
+					</div>
+				</section>
+
+				<section>
+					<h3>Composição em Go (Embedding)</h3>
+					<pre><code data-trim class="language-go">
+type Person struct {
+	Name  string
+	Email string
+}
+func (p Person) GetInfo() string {
+	return fmt.Sprintf("%s <%s>", p.Name, p.Email)
+}
+// Employee "herda" Person via embedding
+type Employee struct {
+	Person        // Embedding (composição)
+	EmployeeID string
+	Department string
+}
+func main() {
+	emp := Employee{
+		Person: Person{Name: "João", Email: "joao@empresa.com"},
+		EmployeeID: "E001",
+		Department: "TI",
+	}
+	fmt.Println(emp.GetInfo())      // Acessa método de Person
+	fmt.Println(emp.Name)            // Acessa campo de Person
+}
+						</code></pre>
+				</section>
+			</section>
+
+			<!-- Interfaces -->
+			<section>
+				<section>
+					<h2>🔌 Como é uma Interface em Go</h2>
+				</section>
+
+				<section>
+					<h3>Definindo uma Interface</h3>
+					<pre><code data-trim class="language-go">
+// Interface define um contrato
+type Storage interface {
+	Save(data []byte) error
+	Load(id string) ([]byte, error)
+}
+type Notifier interface {
+	Send(message string) error
+}
+						</code></pre>
+					<div class="highlight-box" style="margin-top: 30px;">
+						<p><strong>Diferença Java:</strong> Go usa "structural typing" - não precisa declarar
+							<code>implements</code></p>
+					</div>
+				</section>
+
+				<section>
+					<h3>Implementação Implícita</h3>
+					<pre><code data-trim class="language-go">
+type Storage interface {
+	Save(data []byte) error
+}
+// FileStorage implementa Storage (implicitamente!)
+type FileStorage struct {
+	path string
+}
+func (f *FileStorage) Save(data []byte) error {
+	return os.WriteFile(f.path, data, 0644)
+}
+// DatabaseStorage também implementa Storage
+type DatabaseStorage struct {
+	db *sql.DB
+}
+func (d *DatabaseStorage) Save(data []byte) error {
+	_, err := d.db.Exec("INSERT INTO data VALUES (?)", data)
+	return err
+}
+// Uso polimórfico
+func SaveData(storage Storage, data []byte) error {
+	return storage.Save(data)
+}
+						</code></pre>
+				</section>
+
+				<section>
+					<h3>Interface Vazia e Type Assertions</h3>
+					<pre><code data-trim class="language-go">
+// interface{} ou any aceita qualquer tipo
+func Print(value any) {
+	switch v := value.(type) {
+	case string:
+		fmt.Println("String:", v)
+	case int:
+		fmt.Println("Int:", v)
+	default:
+		fmt.Println("Unknown:", v)
+	}
+}
+Print("Hello")  // String: Hello
+Print(42)       // Int: 42
+						</code></pre>
+				</section>
+			</section>
+
+			<!-- Dependency Injection -->
+			<section>
+				<section>
+					<h2>💉 Dependency Injection em Go</h2>
+				</section>
+
+				<section>
+					<h3>Padrão Constructor Injection</h3>
+					<pre><code data-trim class="language-go">
+// Definir interfaces para as dependências
+type UserRepository interface {
+	GetByID(id string) (*User, error)
+	Save(user *User) error
+}
+type Logger interface {
+	Info(msg string)
+	Error(msg string, err error)
+}
+// Service recebe dependências
+type UserService struct {
+	repo UserRepository
+	log  Logger
+}
+func NewUserService(repo UserRepository, log Logger) *UserService {
+	return &UserService{
+		repo: repo,
+		log:  log,
+	}
+}
+// Método usa as dependências injetadas
+func (s *UserService) CreateUser(user *User) error {
+	s.log.Info("Creating user...")
+	if err := s.repo.Save(user); err != nil {
+		s.log.Error("Failed to save user", err)
+		return err
+	}
+	return nil
+}
+						</code></pre>
+				</section>
+
+				<section>
+					<h3>Exemplo Completo com DI</h3>
+					<pre><code data-trim class="language-go">
+func main() {
+	// Criar dependências concretas
+	db := connectDatabase()
+	logger := newConsoleLogger()
+	// Criar repositório
+	userRepo := NewUserRepository(db)
+	// Injetar no service
+	userService := NewUserService(userRepo, logger)
+	// Criar handler com service injetado
+	userHandler := NewUserHandler(userService)
+	// Setup routes
+	http.HandleFunc("/users", userHandler.CreateUser)
+	http.ListenAndServe(":8080", nil)
+}
+// NewUserHandler recebe service como dependência
+func NewUserHandler(service *UserService) *UserHandler {
+	return &UserHandler{service: service}
+}
+type UserHandler struct {
+	service *UserService
+}
+func (h *UserHandler) CreateUser(w http.ResponseWriter, r *http.Request) {
+	// Usa h.service...
+}
+						</code></pre>
+				</section>
+			</section>
+
+			<!-- Estrutura do Projeto e Boas Práticas -->
+			<section>
+				<section>
+					<h2>🏗️ Estrutura do Projeto</h2>
+					<div class="highlight-box">
+						<p>Go segue convenções sobre configuração</p>
+					</div>
+				</section>
+
+				<section>
+					<h3>Estrutura Recomendada</h3>
+					<pre style="width: 100%; font-size: 0.6em;"><code class="language-bash">myproject/
+├── go.mod                 # Declaração do módulo
+├── go.sum                 # Lock de dependências
+├── main.go                # Entry point (projetos simples)
+├── cmd/
+│   ├── api/
+│   │   └── main.go        # Entry point API
+│   └── worker/
+│       └── main.go        # Entry point Worker
+├── internal/              # Código privado da aplicação
+│   ├── domain/           # Modelos de domínio
+│   │   └── user.go
+│   ├── repository/       # Acesso a dados
+│   │   └── user_repo.go
+│   ├── service/          # Lógica de negócio
+│   │   └── user_service.go
+│   └── handler/          # HTTP handlers
+│       └── user_handler.go
+├── pkg/                   # Código reutilizável (público)
+│   └── utils/
+│       └── validator.go
+├── config/               # Arquivos de configuração
+│   └── config.yaml
+└── test/                 # Testes de integração
+    └── integration_test.go</code></pre>
+				</section>
+
+				<section>
+					<h3>Internal vs Pkg vs Cmd</h3>
+					<table class="comparison-table" style="font-size: 0.75em;">
+						<tr>
+							<th>Diretório</th>
+							<th>Visibilidade</th>
+							<th>Uso</th>
+						</tr>
+						<tr>
+							<td><code>cmd/</code></td>
+							<td>Entry points</td>
+							<td>Executáveis (binários)</td>
+						</tr>
+						<tr>
+							<td><code>internal/</code></td>
+							<td>Privado (só este módulo)</td>
+							<td>Código da aplicação</td>
+						</tr>
+						<tr>
+							<td><code>pkg/</code></td>
+							<td>Público (importável)</td>
+							<td>Bibliotecas reutilizáveis</td>
+						</tr>
+					</table>
+					<div class="highlight-box" style="margin-top: 20px;">
+						<small><strong>📌 Regra:</strong> Se outro projeto pode usar, coloque em <code>pkg/</code>. Caso
+							contrário, <code>internal/</code></small>
+					</div>
+				</section>
+
+				<section>
+					<h3>Organização por Domínio (DDD-like)</h3>
+					<pre style="font-size: 0.6em;"><code class="language-bash">internal/
+├── user/                    # Domínio User
+│   ├── user.go             # Model/Entity
+│   ├── repository.go       # Interface do repositório
+│   ├── repository_impl.go  # Implementação
+│   ├── service.go          # Lógica de negócio
+│   └── handler.go          # HTTP handler
+├── order/                   # Domínio Order
+│   ├── order.go
+│   ├── repository.go
+│   ├── service.go
+│   └── handler.go
+└── common/                  # Código compartilhado
+    ├── errors.go
+    └── database.go</code></pre>
+					<div class="highlight-box" style="margin-top: 20px;">
+						<small>✅ <strong>Prefira agrupar por domínio</strong> ao invés de camadas (models/, services/,
+							handlers/)</small>
+					</div>
+				</section>
+			</section>
+
+			<!-- Naming Conventions -->
+			<section>
+				<section>
+					<h2>📝 Naming Conventions</h2>
+				</section>
+
+				<section>
+					<h3>Packages</h3>
+					<div class="bullet-list">
+						<p><strong>✅ Boas práticas:</strong></p>
+						<ul class="bullet-list" style="font-size: 0.85em;">
+							<li>Lowercase, uma palavra, sem underscores</li>
+							<li>Nome descritivo e curto</li>
+							<li>Evite nomes genéricos como <code>util</code>, <code>common</code></li>
+						</ul>
+						<pre style="font-size: 0.7em; margin-top: 20px;"><code data-trim class="language-go">
+package user      // ✅ Bom
+package userapi   // ✅ Bom
+package user_api  // ❌ Evite underscore
+package UserAPI   // ❌ Não use maiúsculas
+							</code></pre>
+					</div>
+				</section>
+
+				<section>
+					<h3>Nomenclatura: <br />Funções e Variáveis</h3>
+					<pre><code data-trim class="language-go">
+// Público (exportado): PascalCase
+func GetUserByID(id string) (*User, error) {}
+// Privado (não exportado): camelCase
+func validateEmail(email string) bool {}
+// Variáveis seguem mesma regra
+var MaxConnections = 100  // Pública
+var defaultTimeout = 30   // Privada
+						</code></pre>
+				</section>
+
+				<section>
+					<h3>Nomenclatura: <br />Structs e Interfaces</h3>
+					<pre><code data-trim class="language-go">
+// Structs: PascalCase
+type UserProfile struct {}
+// Interfaces: PascalCase, terminando em "er" (convenção)
+type Reader interface {}
+type Writer interface {}
+type Closer interface {}
+// Não usar prefixo "I" como em Java/C#
+type IUserService interface {}  // ❌ Evite
+type UserService interface {}   // ✅ Correto
+						</code></pre>
+				</section>
+
+				<section>
+					<h3>Nomenclatura: <br />Arquivos</h3>
+					<div class="bullet-list" style="font-size: 0.85em;">
+						<p><strong>✅ Convenções:</strong></p>
+						<ul class="bullet-list">
+							<li>Lowercase com underscores</li>
+							<li>Nome relacionado ao conteúdo</li>
+							<li>Testes terminam com <code>_test.go</code></li>
+						</ul>
+						<pre style="font-size: 0.7em; margin-top: 20px;"><code class="language-bash">
+user.go              # Struct User
+user_service.go      # UserService
+user_service_test.go # Testes do UserService
+user_handler.go      # HTTP handlers
+							</code></pre>
+					</div>
+				</section>
+			</section>
+
+			<!-- Boas Práticas -->
+			<section>
+				<section>
+					<h2>✨ Boas Práticas em Go</h2>
+				</section>
+
+				<section>
+					<h3>Sempre Feche Recursos com Defer</h3>
+					<pre><code data-trim class="language-go">
+func ProcessFile(path string) error {
+	file, err := os.Open(path)
+	if err != nil {
+		return err
+	}
+	defer file.Close()  // Executa ao sair da função
+	// Processar arquivo...
+}
+						</code></pre>
+					<div class="highlight-box">
+						<small><strong>Analogia Java:</strong> Como <code>try-with-resources</code></small>
+					</div>
+				</section>
+			</section>
+
+			<!-- Tratamento de Erros -->
+			<section>
+				<section>
+					<h2>⚠️ Tratamento de Erros</h2>
+					<div class="highlight-box">
+						<p><strong>Go Philosophy:</strong> Erros são valores, não exceções</p>
+					</div>
+				</section>
+
+				<section>
+					<h3>Padrão Básico: Return Error</h3>
+					<pre><code data-trim class="language-go" data-line-numbers="1-7|8-12">
+func ReadFile(path string) ([]byte, error) {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return nil, fmt.Errorf("failed to read file: %w", err)
+	}
+	return data, nil
+}
+func main() {
+	data, err := ReadFile("config.json")
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(string(data))
+}
+						</code></pre>
+				</section>
+
+				<section>
+					<h3>Criando Erros Customizados</h3>
+					<pre><code data-trim class="language-go">
+var ErrUserNotFound = errors.New("user not found")
+var ErrInvalidEmail = errors.New("invalid email")
+type ValidationError struct {
+	Field   string
+	Message string
+}
+func (e *ValidationError) Error() string {
+	return fmt.Sprintf("%s: %s", e.Field, e.Message)
+}
+func ValidateUser(user *User) error {
+	if user.Email == "" {
+		return &ValidationError{
+			Field:   "email",
+			Message: "cannot be empty",
+		}
+	}
+	return nil
+}
+						</code></pre>
+				</section>
+
+				<section>
+					<h3>Error Wrapping (Go 1.13+)</h3>
+					<pre><code data-trim class="language-go">
+func GetUser(id string) (*User, error) {
+	user, err := db.Query(id)
+	if err != nil {
+		return nil, fmt.Errorf("get user %s: %w", id, err)
+	}
+	return user, nil
+}
+func main() {
+	user, err := GetUser("123")
+	if err != nil {
+		log.Printf("error: %v", err)
+		// Saída: error: get user 123: database connection failed
+	}
+}
+// Verificar erro específico
+if errors.Is(err, sql.ErrNoRows) {
+	// Tratar erro específico
+}
+						</code></pre>
+				</section>
+
+				<section>
+					<h3>Panic vs Error Return</h3>
+					<table class="comparison-table" style="font-size: 0.75em;">
+						<tr>
+							<th>Situação</th>
+							<th>Usar</th>
+							<th>Exemplo</th>
+						</tr>
+						<tr>
+							<td>Erro esperado/recuperável</td>
+							<td><code>return error</code></td>
+							<td>User not found, validation failed</td>
+						</tr>
+						<tr>
+							<td>Erro de programação</td>
+							<td><code>panic()</code></td>
+							<td>Index out of bounds, nil pointer</td>
+						</tr>
+						<tr>
+							<td>Inicialização falhou</td>
+							<td><code>panic()</code></td>
+							<td>Config inválida no startup</td>
+						</tr>
+					</table>
+				</section>
+
+				<section>
+					<h3>Quando Usar Panic</h3>
+					<pre><code data-trim class="language-go" data-line-numbers="1-5|6-10">
+func MustLoadConfig(path string) *Config {
+	cfg, err := LoadConfig(path)
+	if err != nil {
+		panic(fmt.Sprintf("failed to load config: %v", err))
+	}
+	return cfg
+}
+func main() {
+	cfg := MustLoadConfig("config.yaml")  // Panic se falhar
+	// Continuar com cfg válido...
+}
+						</code></pre>
+					<div class="highlight-box" style="margin-top: 20px;">
+						<small><strong>Convenção:</strong> Funções que usam panic geralmente começam com
+							<code>Must</code></small>
+					</div>
+				</section>
+
+				<section>
+					<h3>Recuperar de Panic (Recover)</h3>
+					<pre><code data-trim class="language-go">
+func SafeExecute(fn func()) (err error) {
+	defer func() {
+		if r := recover(); r != nil {
+			err = fmt.Errorf("panic recovered: %v", r)
+		}
+	}()
+	fn()  // Executa função que pode dar panic
+	return nil
+}
+func main() {
+	err := SafeExecute(func() {
+		panic("something went wrong")
+	})
+	if err != nil {
+		log.Println(err)  // panic recovered: something went wrong
+	}
+}
+						</code></pre>
+				</section>
+			</section>
+
+			<!-- Concorrência -->
+			<section>
+				<section>
+					<h2>⚡ Concorrência em Go</h2>
+					<div class="highlight-box">
+						<p><strong>"Don't communicate by sharing memory; share memory by communicating."</strong></p>
+					</div>
+				</section>
+
+				<section>
+					<h3>O que é uma Goroutine?</h3>
+					<div class="bullet-list" style="font-size: 0.85em;">
+						<p><strong>Goroutine ≠ Thread</strong></p>
+						<ul class="bullet-list">
+							<li>✅ <strong>Leve:</strong> ~2KB vs ~1MB (threads)</li>
+							<li>✅ <strong>Gerenciada pelo runtime Go</strong> (não pelo SO)</li>
+							<li>✅ Pode ter milhares/milhões rodando simultaneamente</li>
+							<li>✅ Scheduling eficiente pelo Go runtime</li>
+						</ul>
+						<pre style="font-size: 0.7em; margin-top: 20px;"><code data-trim class="language-go" data-line-numbers="1-3|4-5">
+func main() {
+	go sayHello()        // Executa em goroutine
+	go sayWorld()        // Outra goroutine
+	time.Sleep(time.Second)  // Aguarda conclusão
+}
+							</code></pre>
+					</div>
+				</section>
+
+				<section>
+					<h3>Paralelismo é Real?</h3>
+					<div class="bullet-list">
+						<p><strong>Sim! Go usa todos os cores disponíveis</strong></p>
+						<ul class="bullet-list" style="font-size: 0.85em;">
+							<li>✅ <strong>GOMAXPROCS:</strong> Controla número de cores usados</li>
+							<li>✅ Default: todos os cores da CPU</li>
+							<li>✅ Goroutines são distribuídas entre os cores</li>
+						</ul>
+						<pre style="font-size: 0.7em; margin-top: 20px;"><code data-trim class="language-go">
+import "runtime"
+
+func main() {
+	// Ver número de cores
+	fmt.Println(runtime.NumCPU())  // Ex: 8
+	
+	// Configurar manualmente (geralmente não necessário)
+	runtime.GOMAXPROCS(4)
+}
+							</code></pre>
+					</div>
+				</section>
+
+				<section>
+					<h3>Threads vs Goroutines</h3>
+					<table class="comparison-table" style="font-size: 0.75em;">
+						<tr>
+							<th>Característica</th>
+							<th>Thread (OS)</th>
+							<th>Goroutine (Go)</th>
+						</tr>
+						<tr>
+							<td>Tamanho inicial</td>
+							<td>~1 MB</td>
+							<td>~2 KB</td>
+						</tr>
+						<tr>
+							<td>Gerenciamento</td>
+							<td>Sistema Operacional</td>
+							<td>Go Runtime</td>
+						</tr>
+						<tr>
+							<td>Context switching</td>
+							<td>Lento</td>
+							<td>Rápido</td>
+						</tr>
+						<tr>
+							<td>Custo de criação</td>
+							<td>Alto</td>
+							<td>Muito baixo</td>
+						</tr>
+						<tr>
+							<td>Quantidade típica</td>
+							<td>Centenas</td>
+							<td>Milhares+</td>
+						</tr>
+					</table>
+				</section>
+
+				<section>
+					<h3>Channels: Comunicação entre Goroutines</h3>
+					<pre><code data-trim class="language-go" data-line-numbers="1-2|3-7|8-10">
+// Criar channel
+ch := make(chan string)
+// Enviar para channel (goroutine)
+go func() {
+	ch <- "Hello"  // Envia valor
+}()
+// Receber do channel
+msg := <-ch  // Bloqueia até receber
+fmt.Println(msg)
+						</code></pre>
+				</section>
+
+				<section>
+					<h3>Buffered Channels</h3>
+					<pre><code data-trim class="language-go" data-line-numbers="1-2|3-5|6-9">
+// Channel com buffer (não bloqueia até encher)
+ch := make(chan int, 3)
+ch <- 1  // OK
+ch <- 2  // OK
+ch <- 3  // OK
+// ch <- 4  // Bloquearia (buffer cheio)
+fmt.Println(<-ch)  // 1
+fmt.Println(<-ch)  // 2
+						</code></pre>
+				</section>
+
+				<section>
+					<h3>WaitGroup: Aguardar Goroutines</h3>
+					<pre><code data-trim class="language-go" data-line-numbers="1-3|4-10|11-12">
+import "sync"
+func main() {
+	var wg sync.WaitGroup
+	for i := 0; i < 5; i++ {
+		wg.Add(1)  // Incrementa contador
+		go func(id int) {
+			defer wg.Done()  // Decrementa ao terminar
+			fmt.Printf("Worker %d done\n", id)
+		}(i)
+	}
+	wg.Wait()  // Aguarda todas as goroutines
+	fmt.Println("All workers finished")
+}
+						</code></pre>
+				</section>
+
+				<section>
+					<h3>Race Conditions: O Problema</h3>
+					<pre><code data-trim class="language-go" data-line-numbers="1-8|9-12">
+var counter = 0
+func increment() {
+	for i := 0; i < 1000; i++ {
+		counter++  // ❌ Race condition!
+	}
+}
+func main() {
+	go increment()
+	go increment()
+	time.Sleep(time.Second)
+	fmt.Println(counter)  // Resultado inconsistente!
+}
+						</code></pre>
+				</section>
+
+				<section>
+					<h3>Mutex: Protegendo Acesso</h3>
+					<pre><code data-trim class="language-go">
+import "sync"
+var (
+	counter int
+	mu      sync.Mutex
+)
+func increment() {
+	for i := 0; i < 1000; i++ {
+		mu.Lock()      // Trava
+		counter++      // Área crítica
+		mu.Unlock()    // Destrava
+	}
+}
+func main() {
+	go increment()
+	go increment()
+	time.Sleep(time.Second)
+	fmt.Println(counter)  // Resultado consistente: 2000
+}
+						</code></pre>
+				</section>
+
+				<section>
+					<h3>Detectar Race Conditions</h3>
+					<div class="bullet-list">
+						<pre style="font-size: 0.75em;"><code data-trim class="language-bash">
+# Compilar e executar com race detector
+go run -race main.go
+
+# Executar testes com race detector
+go test -race ./...
+							</code></pre>
+						<p style="margin-top: 30px; font-size: 0.85em;"><strong>Saída ao detectar race:</strong></p>
+						<pre style="font-size: 0.65em;"><code>==================
+WARNING: DATA RACE
+Write at 0x... by goroutine 1:
+  main.increment()
+Previous write at 0x... by goroutine 2:
+  main.increment()
+==================</code></pre>
+					</div>
+				</section>
+
+				<section>
+					<h3>Exemplo Prático: Worker Pool</h3>
+					<pre><code data-trim class="language-go">
+func worker(id int, jobs <-chan int, results chan<- int, wg *sync.WaitGroup) {
+	defer wg.Done()
+	for job := range jobs {
+		fmt.Printf("Worker %d processing job %d\n", id, job)
+		time.Sleep(time.Second)
+		results <- job * 2
+	}
+}
+func main() {
+	jobs := make(chan int, 10)
+	results := make(chan int, 10)
+	var wg sync.WaitGroup
+	// Criar 3 workers
+	for w := 1; w <= 3; w++ {
+		wg.Add(1)
+		go worker(w, jobs, results, &wg)
+	}
+	// Enviar 5 jobs
+	for j := 1; j <= 5; j++ {
+		jobs <- j
+	}
+	close(jobs)
+	wg.Wait()
+	close(results)
+	// Processar resultados...
+}
+						</code></pre>
+				</section>
+			</section>
+
+			<!-- Testes Unitários -->
+			<section>
+				<section>
+					<h2>🧪 Testes Unitários em Go</h2>
+				</section>
+
+				<section>
+					<h3>Estrutura Básica de um Teste</h3>
+					<pre><code data-trim class="language-go" data-line-numbers="1-2|3-10">
+// user_test.go
+package user
+import "testing"
+func TestGetUser(t *testing.T) {
+	user := &User{ID: "1", Name: "Alice"}
+	if user.ID != "1" {
+		t.Errorf("Expected ID '1', got '%s'", user.ID)
+	}
+}
+						</code></pre>
+					<pre style="font-size: 0.7em; margin-top: 20px;"><code data-trim class="language-bash">
+go test                 # Executar testes
+go test -v              # Verbose
+go test -cover          # Com cobertura
+						</code></pre>
+				</section>
+
+				<section>
+					<h3>Table-Driven Tests</h3>
+					<pre><code data-trim class="language-go">
+func TestAdd(t *testing.T) {
+	tests := []struct {
+		name     string
+		a, b     int
+		expected int
+	}{
+		{"positive", 2, 3, 5},
+		{"negative", -1, -1, -2},
+		{"zero", 0, 5, 5},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			result := Add(tt.a, tt.b)
+			if result != tt.expected {
+				t.Errorf("Add(%d, %d) = %d; want %d", tt.a, tt.b, result, tt.expected)
+			}
+		})
+	}
+}
+						</code></pre>
+				</section>
+
+				<section>
+					<h3>Mocking com Interfaces</h3>
+					<pre><code data-trim class="language-go">
+// Interface
+type UserRepository interface {
+	GetByID(id string) (*User, error)
+}
+// Mock
+type MockUserRepository struct {
+	users map[string]*User
+}
+func (m *MockUserRepository) GetByID(id string) (*User, error) {
+	return m.users[id], nil
+}
+// Teste
+func TestUserService(t *testing.T) {
+	mockRepo := &MockUserRepository{
+		users: map[string]*User{"1": {ID: "1", Name: "Alice"}},
+	}
+	service := NewUserService(mockRepo, nil)
+	// Testar service...
+}
+						</code></pre>
+				</section>
+
+				<section>
+					<h3>Testify: Biblioteca Popular</h3>
+					<pre><code data-trim class="language-go" data-line-numbers="1-3|4-10">
+import (
+	"github.com/stretchr/testify/assert"
+)
+func TestUser(t *testing.T) {
+	user := &User{ID: "1", Name: "Alice"}
+	
+	assert.Equal(t, "1", user.ID)
+	assert.NotNil(t, user)
+	assert.Contains(t, user.Name, "Alice")
+}
+						</code></pre>
+					<pre style="font-size: 0.7em; margin-top: 20px;"><code data-trim class="language-bash">
+go get github.com/stretchr/testify
+						</code></pre>
+				</section>
+
+				<section>
+					<h3>Cobertura de Testes</h3>
+					<pre style="font-size: 0.7em;"><code data-trim class="language-bash" data-line-numbers="1|2|3|4">
+go test -cover                              # Ver cobertura
+go test -coverprofile=coverage.out          # Gerar relatório
+go tool cover -html=coverage.out            # Ver no browser
+go test -coverprofile=coverage.out -covermode=atomic  # Coverage atômica
+						</code></pre>
+				</section>
+
+				<section>
+					<h3>Libs que Ajudam</h3>
+					<div class="bullet-list" style="font-size: 0.85em;">
+						<p><strong>🧰 Ferramentas populares:</strong></p>
+						<ul class="bullet-list">
+							<li><strong>testify</strong> - Assertions e mocking</li>
+							<li><strong>gomock</strong> - Geração de mocks</li>
+							<li><strong>ginkgo</strong> - BDD testing framework</li>
+							<li><strong>httptest</strong> - Testing HTTP (stdlib)</li>
+							<li><strong>mockery</strong> - Auto-geração de mocks</li>
+						</ul>
+					</div>
+				</section>
+			</section>
+
+			<!-- Exemplo Prático com Highlight -->
+			<section>
+				<section>
+					<h2>🔍 Exemplo Prático: API Handler</h2>
+					<p style="margin-top: 40px; font-size: 0.9em;">Vamos construir um handler HTTP passo a passo</p>
+				</section>
+
+				<section>
+					<h3>Step 1: Definindo a Estrutura</h3>
+					<pre><code data-trim class="language-go" data-line-numbers="1-4|5-7">
+type UserHandler struct {
+	service UserService
+	log     Logger
+}
+func NewUserHandler(service UserService, log Logger) *UserHandler {
+	return &UserHandler{service: service, log: log}
+}
+						</code></pre>
+					<div class="highlight-box" style="margin-top: 30px;">
+						<p>Handler recebe dependências via construtor (Dependency Injection)</p>
+					</div>
+				</section>
+
+				<section>
+					<h3>Step 2: Handler para GET</h3>
+					<pre><code data-trim class="language-go" data-line-numbers="1-3|4-7|8-10">
+func (h *UserHandler) GetUser(w http.ResponseWriter, r *http.Request) {
+	id := r.PathValue("id")
+	user, err := h.service.GetUser(id)
+	if err != nil {
+		http.Error(w, "User not found", http.StatusNotFound)
+		return
+	}
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(user)
+}
+						</code></pre>
+				</section>
+
+				<section>
+					<h3>Step 3: Handler para POST</h3>
+					<pre><code data-trim class="language-go">
+func (h *UserHandler) CreateUser(w http.ResponseWriter, r *http.Request) {
+	var user User
+	if err := json.NewDecoder(r.Body).Decode(&user); err != nil {
+		http.Error(w, "Invalid request", http.StatusBadRequest)
+		return
+	}
+	if user.Name == "" || user.Email == "" {
+		http.Error(w, "Name and Email are required", http.StatusBadRequest)
+		return
+	}
+	if err := h.service.CreateUser(&user); err != nil {
+		http.Error(w, "Failed to create user", http.StatusInternalServerError)
+		return
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(http.StatusCreated)
+	json.NewEncoder(w).Encode(user)
+}
+						</code></pre>
+				</section>
+
+				<section>
+					<h3>Step 4: Registrando as Rotas</h3>
+					<pre><code data-trim class="language-go">
+func setupRoutes(handler *UserHandler) *http.ServeMux {
+	mux := http.NewServeMux()
+	mux.HandleFunc("GET /users/{id}", handler.GetUser)
+	mux.HandleFunc("POST /users", handler.CreateUser)
+	return mux
+}
+						</code></pre>
+				</section>
+
+				<section>
+					<h3>Step 5: Main - Conectando Tudo</h3>
+					<pre><code data-trim class="language-go">
+func main() {
+	log := slog.Default()
+	db := NewDatabase(":memory:")
+	defer db.Close()
+	repo := NewUserRepository(db)
+	service := NewUserService(repo, log)
+	handler := NewUserHandler(service, log)
+	mux := setupRoutes(handler)
+	log.Info("starting server", "port", 8080)
+	if err := http.ListenAndServe(":8080", mux); err != nil {
+		log.Error("server failed", "error", err)
+	}
+}
+						</code></pre>
+				</section>
+			</section>
+
+
+
+			<!-- Dúvidas e Perguntas -->
+			<section>
+				<section>
+					<h2>❓ Dúvidas e Perguntas</h2>
+					<div class="highlight-box" style="margin-top: 60px;">
+						<p style="font-size: 1.2em;">Perguntas?</p>
+					</div>
+				</section>
+			</section>
+
+			<!-- Obrigado! Fontes e Links -->
+			<section>
+				<section>
+					<h1>Obrigado! 🙏</h1>
+					<div style="margin-top: 60px;">
+						<p style="font-size: 1.2em;"><strong>Esperamos que esta apresentação tenha sido útil!</strong>
+						</p>
+					</div>
+				</section>
+
+				<section>
+					<h2>📚 Fontes e Links Úteis</h2>
+					<div class="bullet-list" style="font-size: 0.85em; text-align: left;">
+						<p><strong>📖 Documentação Oficial:</strong></p>
+						<ul class="bullet-list">
+							<li><a href="https://go.dev/" target="_blank">go.dev</a> - Site oficial</li>
+							<li><a href="https://go.dev/doc/" target="_blank">go.dev/doc</a> - Documentação completa
+							</li>
+							<li><a href="https://go.dev/tour/" target="_blank">go.dev/tour</a> - Tour interativo
+								(recomendado!)</li>
+							<li><a href="https://pkg.go.dev/" target="_blank">pkg.go.dev</a> - Pacotes e APIs</li>
+						</ul>
+						<p style="margin-top: 20px;"><strong>📚 Livros:</strong></p>
+						<ul class="bullet-list">
+							<li><strong>The Go Programming Language</strong> (Donovan & Kernighan)</li>
+							<li><strong>Learning Go</strong> (Jon Bodner)</li>
+							<li><strong>Concurrency in Go</strong> (Katherine Cox-Buday)</li>
+						</ul>
+					</div>
+				</section>
+
+				<section>
+					<h3>🎓 Cursos e Tutoriais</h3>
+					<div class="bullet-list" style="font-size: 0.85em; text-align: left;">
+						<ul class="bullet-list">
+							<li><strong>Go by Example</strong> - <a href="https://gobyexample.com/"
+									target="_blank">gobyexample.com</a></li>
+							<li><strong>Effective Go</strong> - <a href="https://go.dev/doc/effective_go"
+									target="_blank">go.dev/doc/effective_go</a></li>
+							<li><strong>Go Playground</strong> - <a href="https://go.dev/play/"
+									target="_blank">go.dev/play</a> (testar código online)</li>
+							<li><strong>Gophercises</strong> - Exercícios práticos</li>
+						</ul>
+						<p style="margin-top: 30px;"><strong>🎬 Vídeos:</strong></p>
+						<ul class="bullet-list">
+							<li>GopherCon - Conferência anual (YouTube)</li>
+							<li>JustForFunc - Canal do Francesc Campoy</li>
+						</ul>
+					</div>
+				</section>
+
+				<section>
+					<h3>🛠️ Ferramentas e Recursos</h3>
+					<div class="bullet-list" style="font-size: 0.85em; text-align: left;">
+						<p><strong>Desenvolvimento:</strong></p>
+						<ul class="bullet-list">
+							<li><strong>VS Code</strong> + extensão Go (Microsoft)</li>
+							<li><strong>GoLand</strong> (JetBrains) - IDE dedicada</li>
+							<li><strong>golangci-lint</strong> - Linter essencial</li>
+						</ul>
+						<p style="margin-top: 20px;"><strong>Comunidade:</strong></p>
+						<ul class="bullet-list">
+							<li><strong>r/golang</strong> - Reddit</li>
+							<li><strong>Gophers Slack</strong> - Chat da comunidade</li>
+							<li><strong>Go Forum</strong> - forum.golangbridge.org</li>
+						</ul>
+					</div>
+				</section>
+
+				<section>
+					<h3>🚀 Próximos Passos</h3>
+					<div class="bullet-list" style="font-size: 0.9em; text-align: left;">
+						<ol class="bullet-list">
+							<li><strong>Instalar Go</strong> - <a href="https://go.dev/dl/"
+									target="_blank">go.dev/dl</a></li>
+							<li><strong>Fazer o Tour of Go</strong> - 30 minutos, interativo</li>
+							<li><strong>Criar um projeto simples</strong> - CLI ou API REST</li>
+							<li><strong>Ler "Effective Go"</strong> - Best practices</li>
+							<li><strong>Contribuir para projetos open source</strong> - GitHub</li>
+						</ol>
+						<div class="highlight-box" style="margin-top: 40px;">
+							<p><strong>💡 Dica:</strong> A melhor forma de aprender Go é praticando! Comece pequeno e vá
+								evoluindo.</p>
+						</div>
+					</div>
+				</section>
+			</section>
+		</div>
+	</div>
+
+	<script src="dist/reveal.js"></script>
+	<script src="plugin/notes/notes.js"></script>
+	<script src="plugin/markdown/markdown.js"></script>
+	<script src="plugin/highlight/highlight.js"></script>
+	<script>
+		// More info about initialization & config:
+		// - https://revealjs.com/initialization/
+		// - https://revealjs.com/config/
+		Reveal.initialize({
+			hash: true,
+			slideNumber: true,
+			transition: 'slide',
+			backgroundTransition: 'fade',
+
+			// Learn about plugins: https://revealjs.com/plugins/
+			plugins: [RevealMarkdown, RevealHighlight, RevealNotes]
+		});
+	</script>
+</body>
+
+</html>
